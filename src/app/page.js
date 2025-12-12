@@ -1,12 +1,24 @@
-import Image from "next/image";
+// import React, { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import Navbar from '@/components/nav/navBar'
+// import Footer from '@/components/footer/footer';
+import HeroInformation from '@/components/homePageComponents/hero/heroInformation';
+import Carousel from '@/components/homePageComponents/carrusel/carrusel';
+import MangaGrid from '@/components/homePageComponents/gridManga/gridManga';
+import SectionDivider from '@/components/ui/sectionDivider/sectionDivider';
 
-//Components
-import Hero from "@/components/hero/hero";
-import Button from "@/components/ui/button/button";
-export default function Home() {
+
+
+export default async function HomePage() {
   return (
-    <main>
-      <Hero />
-    </main>
+    <div className="min-h-screen bg-black">
+      <Navbar />
+      <HeroInformation />
+      <SectionDivider title="Más Vendidos" />
+      <Carousel />
+      <SectionDivider title="Catálogo Completo" />
+      <MangaGrid />
+      {/* <Footer /> */}
+    </div>
   );
 }

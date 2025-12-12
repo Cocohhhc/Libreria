@@ -15,10 +15,27 @@ export default function Carousel() {
     // Fetch
     useEffect(() => {
         async function load() {
-            const res = await fetch("/api/carousel");
-            const data = await res.json();
-            setMangas(data);
+            try {
+                const res = await fetch("/api/carousel");
+                if (!res.ok) {
+                    console.error("API Error:", res.status);
+                    return setMangas([]);
+                }
+
+                const text = await res.text();
+                try {
+                    const json = JSON.parse(text);
+                    setMangas(json);
+                } catch (err) {
+                    console.error("JSON inválido:", err, text);
+                    setMangas([]);
+                }
+            } catch (err) {
+                console.error("Network fail:", err);
+                setMangas([]);
+            }
         }
+
         load();
     }, []);
 
@@ -66,7 +83,7 @@ export default function Carousel() {
                 className="flex gap-6 overflow-x-auto scrollbar-hide px-4"
             >
                 {mangas.map((item) => (
-                    <CarouselItem key={item.id} item={item} />
+                    <CarouselItem key={item.mal_id} item={item} />
                 ))}
             </div>
 

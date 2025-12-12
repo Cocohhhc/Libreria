@@ -1,10 +1,10 @@
 "use client";
-import { motion } from "framer-motion";
+import CtaButton from "@/components/ui/button/ctabutton/ctaButton";
 
-import CTAButton from "@/components/ui/button/ctabutton/ctaButton";
 import { useEffect, useState } from "react";
 
-export default function HeroInformation() {
+
+export default function Heroinformation() {
     const [featured, setFeatured] = useState(null);
 
     useEffect(() => {
@@ -41,11 +41,13 @@ export default function HeroInformation() {
                     </h1>
 
                     <p className="text-xl text-gray-300 mb-8 leading-relaxed">
-                        {featured.description}
+                        {featured.description.length > 150
+                            ? featured.description.slice(0, 150) + "..."
+                            : featured.description}
                     </p>
 
                     <div className="flex gap-4">
-                        <CTAButton text="Comprar Ahora" />
+                        <CtaButton text="Comprar Ahora" />
                         <button className="px-8 py-4 bg-transparent border-2 border-white text-white font-bold rounded-lg">
                             Más Información
                         </button>

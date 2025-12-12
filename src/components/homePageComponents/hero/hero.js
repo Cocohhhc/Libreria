@@ -1,4 +1,4 @@
-import CTAButton from "@/components/ui/button/ctabutton/ctaButton";
+import CtaButton from "@/components/ui/button/ctabutton/ctaButton";
 
 export default function Hero({ HeroInformation }) {
     return (
@@ -10,7 +10,7 @@ export default function Hero({ HeroInformation }) {
             <div className="hero-content">
                 <h1>{HeroInformation.title}</h1>
                 <p>{HeroInformation.description}</p>
-                <CTAButton />
+                <CtaButton />
             </div>
         </section>
     );

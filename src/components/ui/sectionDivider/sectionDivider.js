@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 export default function SectionDivider({ title }) {
     return (
-        <div className="max-w-7xl mx-auto px-4 py-16">
+        <div className="max-w-7xl mx-auto  px-4 py-16">
             <motion.div
                 className="flex items-center gap-6"
                 initial={{ opacity: 0, y: 20 }}

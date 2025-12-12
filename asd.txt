@@ -1,0 +1,50 @@
+'use client'
+import { motion } from "framer-motion";
+
+import Logo from '@/components/ui/logoTitle/logo';
+import NavLinks from '@/components/ui/navLinks/navLinks';
+import SearchBar from '@/components/ui/searchBar/searchBar';
+
+
+
+export default function Navbar() {
+    return (
+        <nav className="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-gray-800">
+            <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+                <Logo />
+                <NavLinks />
+                <SearchBar />
+            </div>
+        </nav>
+    );
+};
+
+'use client'
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Search } from 'lucide-react';
+
+
+export default function SearchBar() {
+    const [isExpanded, setIsExpanded] = useState(false);
+
+    return (
+        <div className="hidden md:flex items-center">
+            <motion.div
+                className="relative"
+                animate={{ width: isExpanded ? 300 : 40 }}
+                transition={{ duration: 0.3 }}
+            >
+                <input
+                    type="text"
+                    placeholder="Buscar manga..."
+                    className="w-full bg-gray-900 text-white px-4 py-2 rounded-full outline-none focus:ring-2 focus:ring-orange-500"
+                    onFocus={() => setIsExpanded(true)}
+                    onBlur={() => setIsExpanded(false)}
+                />
+                <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+            </motion.div>
+        </div>
+    );
+};
+Analiza estos componentes y haz que desde este buscador se puedan encontrat lo mangas traidos del fetch, entonces quiero que cada uno que se busqye aparezca un pequeno contenedor que contenga un compoente donde aparecera la portada del manga y el nombre todo en direction row

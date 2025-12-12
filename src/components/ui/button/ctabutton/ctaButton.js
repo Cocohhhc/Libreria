@@ -2,7 +2,7 @@
 import { motion } from "framer-motion";
 
 
-export default function CTAButton({ text = "Ver Ahora", onClick }) {
+export default function CtaButton({ text = "Ver Ahora", onClick }) {
     return (
         <motion.button
             className="relative px-8 py-4 bg-orange-500 text-white font-bold rounded-lg overflow-hidden group"

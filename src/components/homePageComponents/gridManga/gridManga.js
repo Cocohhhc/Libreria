@@ -20,9 +20,10 @@ export default function MangaGrid() {
     <div className="max-w-7xl mx-auto px-4 py-8">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {mangas.map((manga) => (
-          <MangaCard key={manga.id} manga={manga} />
+          <MangaCard key={manga.mal_id} manga={manga} />
         ))}
       </div>
     </div>
   );
 }
+

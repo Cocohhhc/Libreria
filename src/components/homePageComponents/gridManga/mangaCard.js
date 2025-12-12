@@ -12,20 +12,23 @@ export default function MangaCard({ manga }) {
             transition={{ duration: 0.3 }}
         >
             <div className="w-32 h-48 shrink-0">
-                <img
-                    src={manga.cover}
-                    alt={manga.title}
-                    className="w-full h-full object-cover"
-                />
+                <img src={manga.cover || manga.image || manga.images?.jpg?.image_url} />
+
             </div>
+
             <div className="flex-1 p-4 flex flex-col justify-center">
                 <h3 className="text-xl font-bold text-white mb-2">{manga.title}</h3>
-                <p className="text-gray-400 text-sm line-clamp-3 mb-3">{manga.synopsis}</p>
+
+                <p className="text-gray-400 text-sm line-clamp-3 mb-3">
+                    {manga.synopsis}
+                </p>
+
                 <div className="flex items-center gap-4">
-                    <span className="text-orange-500 font-bold text-lg">${manga.price}</span>
-                    <span className="text-gray-500 text-sm">⭐ {manga.rating}</span>
+                    <span className="text-orange-500 font-bold text-lg">
+                        ⭐ {manga.score ?? "N/A"}
+                    </span>
                 </div>
             </div>
         </motion.div>
     );
-};
+}
